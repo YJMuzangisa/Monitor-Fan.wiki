@@ -1,0 +1,1 @@
+This is page can be seen as a soft copy of how to assemble and use my projects
