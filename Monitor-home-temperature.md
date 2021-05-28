@@ -11,13 +11,13 @@ My main focus was on designing a GUI that could provide me with the necessary bu
 
 ## Services
 
-Here, no extra service has been really installed. The only ones that could be consider as services, are Javafx and Socket. But those ones are built in services that you find in your Java SE (8 or more).
+Here, no extra service has been really installed. The only ones that could be consider as services, are Javafx and Socket. But those ones are built-in services that you find in your Java SE (8 or more).
 
 ## How-To
 
 With the help of an adequate IDE (Eclipse for example) or even Command Prompt (or terminal for Mac users), run the java file. A graphical user interface should appear on your screen. 
 
-(See attached picture)
+
 (Continue after finishing the java file tonight)
 
 
