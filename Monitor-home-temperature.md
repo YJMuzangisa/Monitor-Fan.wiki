@@ -41,12 +41,56 @@ I've used a python code to handled behaviours from my Raspberry Pi 4. The extra 
 
 ### DHT22
 
-DHT22_Site
+You will find in the link below, information on the specific DHT22 I've chosen.
+[http://www.waveshare.com/wiki/DHT22_Temperature-Humidity_Sensor](DHT22_Site)
+
+For my project, my DHT22 and Raspberry Pi 4 were connected as follow:
+~~~
+* VCC to the first pin (3v3)
+* DOUT to the pin 7 (GPIO17)
+* GND to the pin 39 (Ground)
+~~~
 
 ### adafruit_dht
+
 Again, due to my setup of the Raspberry Pi 4 and how I've written my codes, my project works better with python3 which prefer the use of adafruit_dht rather than Adafruit_DHT (Also related to the use of the DHT22).
 
 This service helped me with my reading of the temperatures from the DHT22 component. 
 
 #### Installing
 
+To install for current user:
+~~~
+pip3 install adafruit_dht
+~~~
+Or
+~~~
+sudo pip3 install adafruit_dht
+~~~
+for a system wide installation
+
+*N.B: It would be a good idea to ensure that your pip3 is up to date*
+
+### pyHS100
+
+This was used for my connection with my [tp-link smart plug (HS110)](https://www.tp-link.com/za/home-networking/smart-plug/hs110/)
+
+#### Installing
+
+To install for current user:
+~~~
+pip3 install pyHS100
+~~~
+Or
+~~~
+sudo pip3 install pyHS100
+~~~
+for a system wide installation
+
+*N.B: It would be a good idea to ensure that your pip3 is up to date*
+
+## How-To
+
+Here, after the client-sever connection between the java program and the python program established, the on or off command is received from the client. After receiving the the command from the toggle switch buttons, the server then send a turn_on() or turn_off() command to the smart plug. Once the command has been sent, depending on whether the execution was successful on the tp-link side, an email is then send into my account telling which of the fan was turned on or off.
+
+When it comes to my show buttons, after the client-sever connection between the java program and the python program established, a request for the room temperature is sent to the server. The server then with the use of my adafruit_dht class, get the room temperature and sent it back to the clien.
