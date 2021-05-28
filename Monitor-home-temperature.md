@@ -18,8 +18,10 @@ Here, no extra service has been really installed. The only ones that could be co
 With the help of an adequate IDE (Eclipse for example) or even Command Prompt (or terminal for Mac users), run the java file. A graphical user interface should appear on your screen. Press on the red buttons (toggle buttons with names Off) to turn on the fan. And on the show buttons to request informations about your rooms such as the current temperature of the requested room and the time needed for the room to be warm or cool off.
 
 ![see attached picture](https://github.com/YJMuzangisa/Monitor-Fan/blob/main/GUI%20Monitor.png)
+
 * With the toggle buttons, when pressed, a socket connection is established between the java program on the main computer and python program on the Raspberry Pi 4 (establishing your java program as the client and the python program as the server). That connection is then used as a tunnel of communication to send a command to the Raspberry Pi 4 through form of bytes messages instructing the server to turn on the fan. Once a positive response (the command has been executed) from the server is received, the connection is then closed.
 * With the show buttons, when pressed, a socket connection is once again established between the client and the server to obtain request temperature from the python program.
+
 *N.B: As you can see, I tried to maintained a client-server connection to a minimum. The reason is, I'm not really sure for what specific reason, when a constant connection is maintained, the temperature readings from the DHT22 break or work sometimes. After some research, I've found out that this was some manufactured issue with the DHT22*
 
 # Schedule.java
@@ -36,6 +38,10 @@ The only ones worth mentioning are GregorianCalendar and Calendar built-in class
 I've used a python code to handled behaviours from my Raspberry Pi 4. The extra components and services from the Raspberry Pi makes possible behaviour such getting the temperature of the room and handling connection with my tp-link smart plug.
 
 ## Services
+
+### DHT22
+
+DHT22_Site
 
 ### adafruit_dht
 Again, due to my setup of the Raspberry Pi 4 and how I've written my codes, my project works better with python3 which prefer the use of adafruit_dht rather than Adafruit_DHT (Also related to the use of the DHT22).
