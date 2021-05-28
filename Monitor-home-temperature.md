@@ -5,7 +5,7 @@ We were asked by the academic to write a project (related to Data Science) that 
 
 See [Readme.md](https://github.com/YJMuzangisa/Monitor-Fan#readme), to understand the first couple of step and devices needed for my project.
 
-# AppClient.java
+# ProjectPane.java
 
 My main focus was on designing a GUI that could provide me with the necessary buttons and text fields to make the all process possible. I had to be able to send commands when buttons are pressed and see the replies on the textfields or even see the progress. 
 
@@ -15,10 +15,19 @@ Here, no extra service has been really installed. The only ones that could be co
 
 ## How-To
 
-With the help of an adequate IDE (Eclipse for example) or even Command Prompt (or terminal for Mac users), run the java file. A graphical user interface should appear on your screen. 
+With the help of an adequate IDE (Eclipse for example) or even Command Prompt (or terminal for Mac users), run the java file. A graphical user interface should appear on your screen. Press on the red buttons (toggle buttons with names Off) to turn on the fan. And on the show buttons to request informations about your rooms such as the current temperature of the requested room and the time needed for the room to be warm or cool off.
+* With the toggle buttons, when pressed, a socket connection is established between the java program on the main computer and python program on the Raspberry Pi 4 (establishing your java program as the client and the python program as the server). That connection is then used as a tunnel of communication to send a command to the Raspberry Pi 4 through form of bytes messages instructing the server to turn on the fan. Once a positive response (the command has been executed) from the server is received, the connection is then closed.
+* With the show buttons, when pressed, a socket connection is once again established between the client and the server
 
+# Schedule.java
 
-(Continue after finishing the java file tonight)
+Here is where every problem related to time is handled. 
+
+## Services
+
+The only ones worth mentioning are GregorianCalendar and Calendar built-in classes which gave me access to my timezone and made it possible to determine exactly at what time my fans were turned on or off, and how long it would take for the rooms to cool off.
+
+# Project.py
 
 
 
